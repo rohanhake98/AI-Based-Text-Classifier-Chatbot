@@ -4,10 +4,26 @@ hi,greeting
 hey,greeting
 good morning,greeting
 good afternoon,greeting
+good evening,greeting
 hello there,greeting
 hi chatbot,greeting
 greetings,greeting
 howdy,greeting
+hey there,greeting
+what's up,greeting
+sup,greeting
+hiya,greeting
+hi there,greeting
+hey bot,greeting
+hello bot,greeting
+good day,greeting
+morning,greeting
+afternoon,greeting
+hey how are you,greeting
+hi how's it going,greeting
+hello friend,greeting
+hey buddy,greeting
+yo,greeting
 bye,goodbye
 goodbye,goodbye
 see you,goodbye
@@ -15,6 +31,22 @@ bye bye,goodbye
 talk to you later,goodbye
 farewell,goodbye
 i am leaving,goodbye
+see you later,goodbye
+take care,goodbye
+good night,goodbye
+catch you later,goodbye
+i have to go,goodbye
+gotta go,goodbye
+ttyl,goodbye
+peace out,goodbye
+later,goodbye
+have a good day,goodbye
+until next time,goodbye
+see ya,goodbye
+adios,goodbye
+cya,goodbye
+i'm out,goodbye
+bye for now,goodbye
 what is python,programming
 tell me about python,programming
 python programming,programming
@@ -23,24 +55,115 @@ what is scikit-learn,programming
 explain machine learning,programming
 code in python,programming
 data science with python,programming
+what is a programming language,programming
+how do i code,programming
+teach me programming,programming
+what is machine learning,programming
+how does ai work,programming
+what is deep learning,programming
+what is a neural network,programming
+explain artificial intelligence,programming
+what is data science,programming
+how to use pandas,programming
+what is numpy,programming
+how to write a function in python,programming
+what are python libraries,programming
+how to install python,programming
+what is an algorithm,programming
+explain supervised learning,programming
+what is classification,programming
+what is regression,programming
+how to train a model,programming
+what is tfidf,programming
+how does naive bayes work,programming
+what is natural language processing,programming
+what is nlp,programming
+tell me about nlp,programming
+what is a dataset,programming
+how to preprocess data,programming
+what is feature extraction,programming
+explain vectorization,programming
 help,help
 i need help,help
 can you help me,help
 what can you do,help
 show me your features,help
 assist me,help
+what are your capabilities,help
+how can you help,help
+i need assistance,help
+guide me,help
+i'm stuck,help
+can you support me,help
+what do you offer,help
+i need support,help
+how do i use you,help
+tell me your features,help
+show me what you can do,help
+what can i ask you,help
+i need guidance,help
+help me please,help
+can you answer my questions,help
+i need information,help
+what topics do you know about,help
 who are you,identity
 what is your name,identity
 are you a bot,identity
 your purpose,identity
 who created you,identity
+are you an ai,identity
+are you human,identity
+are you a robot,identity
+what kind of bot are you,identity
+tell me about yourself,identity
+describe yourself,identity
+what are you,identity
+who made you,identity
+are you real,identity
+how were you built,identity
+what technology are you,identity
+are you a chatbot,identity
+who developed you,identity
+are you intelligent,identity
+what is your function,identity
+are you powered by ai,identity
+tell a joke,humor
 tell me a joke,humor
 make me laugh,humor
 joke please,humor
 another joke,humor
 funny story,humor
+do you know any jokes,humor
+make me smile,humor
+say something funny,humor
+give me a joke,humor
+humor me,humor
+got any jokes,humor
+i want to laugh,humor
+entertain me,humor
+be funny,humor
+crack a joke,humor
+what's a good joke,humor
+tell me something funny,humor
+i need a laugh,humor
+cheer me up,humor
 how are you,status
 how is it going,status
 are you okay,status
 how do you feel,status
 what is up,status
+how's life,status
+how are things,status
+are you doing well,status
+how's everything,status
+what's new,status
+how have you been,status
+doing good,status
+you good,status
+all good,status
+how are you doing today,status
+how are you feeling today,status
+hows it going,status
+what's going on,status
+you doing okay,status
+how's your day,status
