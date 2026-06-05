@@ -1,80 +1,206 @@
-# AI-Based Text Classifier Chatbot (Python)
+# 🤖 AI-Based Text Classifier Chatbot
 
-This project is a simple AI-powered chatbot that uses Machine Learning to classify user input and provide relevant responses. It ships with both a **CLI interface** and a **Streamlit Web UI**.
+An AI-powered chatbot built with Python & scikit-learn. It classifies user input into one of **7 intent categories** using **TF-IDF vectorization** and a **Multinomial Naive Bayes** model, then returns a relevant response.
 
-## 🚀 Approach
+**Live Demo →** *(Deploy to Vercel using the steps below)*
 
-The chatbot follows a **Machine Learning-based Text Classification** pipeline:
-1.  **Data Collection:** A manually curated dataset (`dataset.csv`) with `text` and `label` columns (~140 labeled examples).
-2.  **Feature Extraction:** Text data is converted into numerical vectors using **TF-IDF Vectorization**.
-3.  **Model Training:** A **Multinomial Naive Bayes** classifier is trained on the vectorized data.
-4.  **Inference:** User input is vectorized and classified by the trained model. A confidence score is used to handle unknown or low-confidence inputs.
-5.  **Response Generation:** Predicted labels are mapped to predefined responses.
+---
 
-## 🛠️ Tech Stack
+## 🚀 Features
 
--   **Language:** Python 3.11+
--   **Libraries:**
-    -   `scikit-learn`: For TF-IDF vectorization and Multinomial NB model.
-    -   `pandas`: For data handling.
-    -   `numpy`: For numerical operations.
-    -   `joblib`: For saving/loading the model and vectorizer.
-    -   `streamlit`: For the web-based chat UI.
+- **ML-Powered Classification** — TF-IDF + Multinomial Naive Bayes (no LLM required, fully offline)
+- **Confidence Scoring** — Handles unknown/low-confidence inputs gracefully (threshold: 30%)
+- **7 Intent Categories** — greeting, goodbye, programming, help, identity, humor, status
+- **~169 Training Examples** — Diverse phrasing per category for robust classification
+- **Probability Explorer** — Live confidence bars for all categories on every response
+- **Semantic Mode (local only)** — ChromaDB + `all-MiniLM-L6-v2` embeddings for semantic search
+- **Streamlit UI (local only)** — Rich dark-themed web UI via `app.py`
+- **Vercel Deployment** — Serverless Python API + static HTML/JS frontend
+
+---
 
 ## 📂 Project Structure
 
--   `main.py`: The CLI chatbot application.
--   `app.py`: The Streamlit web UI chatbot.
--   `train.py`: Script to train the ML model and save assets.
--   `dataset.csv`: Training data (~140 labeled examples across 7 categories).
--   `model.pkl`: Saved trained model.
--   `vectorizer.pkl`: Saved TF-IDF vectorizer.
--   `README.md`: This file.
--   `prd.md`: Product Requirements Document.
-
-## 🏃 How to Run
-
-### 1. Install Dependencies
-Ensure you have Python installed, then install the required libraries:
-```bash
-python -m pip install -r requirements.txt
+```
+AI-Based-Text-Classifier-Chatbot/
+│
+├── api/
+│   └── predict.py          # ☁️  Vercel Python serverless function (POST /api/predict)
+│
+├── public/
+│   └── index.html          # 🌐 Static chat UI (HTML/CSS/JS) served by Vercel
+│
+├── app.py                  # 🖥️  Streamlit web UI (local use only)
+├── main.py                 # 💻 CLI chatbot (TF-IDF + Naive Bayes)
+├── train.py                # 🏋️  Model training script
+├── dataset.csv             # 📊 Labeled training data (~169 examples, 7 categories)
+├── model.pkl               # 🔒 Saved trained classifier
+├── vectorizer.pkl          # 🔒 Saved TF-IDF vectorizer
+│
+├── vector_main.py          # 🔬 CLI chatbot using ChromaDB semantic search (local only)
+├── ingest_vectors.py       # 📥 Embeds dataset into ChromaDB (local only)
+├── chroma_db/              # 🗄️  Local vector database (git-ignored)
+│
+├── requirements.txt        # ☁️  Vercel deployment deps (scikit-learn, numpy, joblib)
+├── requirements-dev.txt    # 🛠️  Full local dev deps (adds streamlit, chromadb, etc.)
+├── vercel.json             # ⚙️  Vercel routing & build config
+├── .gitignore
+└── README.md
 ```
 
-### 2. (Optional) Re-train the Model
-If you modify `dataset.csv`, re-train the model:
+---
+
+## ☁️ Deploy to Vercel (One-Click)
+
+### Option A — Vercel Dashboard (Recommended)
+
+1. Push this repo to GitHub (already done if you're reading this).
+2. Go to [vercel.com/new](https://vercel.com/new) → **Import Git Repository**.
+3. Select `AI-Based-Text-Classifier-Chatbot`.
+4. Leave all settings as default — `vercel.json` handles everything.
+5. Click **Deploy**. Done! ✅
+
+### Option B — Vercel CLI
+
+```bash
+# Install Vercel CLI globally
+npm install -g vercel
+
+# From the project root
+vercel
+
+# For production
+vercel --prod
+```
+
+### How the Deployment Works
+
+| Layer | Technology | Path |
+|-------|-----------|------|
+| Frontend | Static HTML/CSS/JS | `public/index.html` |
+| Backend | Python Serverless Function | `api/predict.py` |
+| ML Model | Served from `model.pkl` + `vectorizer.pkl` | Root directory |
+
+The API endpoint accepts:
+```
+POST /api/predict
+Content-Type: application/json
+
+{ "text": "tell me a joke" }
+```
+
+And returns:
+```json
+{
+  "label": "humor",
+  "raw_label": "humor",
+  "confidence": 0.9123,
+  "response": "Why did the programmer quit his job? Because he didn't get arrays (a raise)! 😄",
+  "all_probs": {
+    "greeting": 0.0121,
+    "humor": 0.9123,
+    ...
+  }
+}
+```
+
+---
+
+## 🛠️ Run Locally
+
+### 1. Install dependencies
+
+```bash
+# Vercel-only (minimal)
+pip install -r requirements.txt
+
+# Full local dev (Streamlit + ChromaDB + sentence-transformers)
+pip install -r requirements-dev.txt
+```
+
+### 2. (Optional) Re-train the model
+
 ```bash
 python train.py
 ```
 
-### 3a. Start the Web UI (Streamlit) — Recommended
+### 3a. Streamlit Web UI
+
 ```bash
 python -m streamlit run app.py
+# Open http://localhost:8501
 ```
-Then open your browser at **http://localhost:8501**
 
-### 3b. Start the CLI Chatbot
+### 3b. CLI Chatbot (TF-IDF mode)
+
 ```bash
 python main.py
 ```
 
-## 🧠 Features
+### 3c. CLI Chatbot (Semantic / Vector DB mode)
 
--   **ML-Powered:** Not a simple rule-based system — uses TF-IDF + Naive Bayes.
--   **Confidence Scoring:** Handles unknown inputs gracefully if prediction confidence is below 30%.
--   **7 Categories:** greeting, goodbye, programming, help, identity, humor, status.
--   **~140 Training Examples:** Diverse phrasing per category for robust classification.
--   **Streamlit Web UI:** Beautiful dark-themed chat interface with live confidence bars and a probability explorer sidebar.
--   **Modular Code:** Clean separation between training (`train.py`) and inference (`main.py` / `app.py`).
--   **Fast Response:** Predicts and responds in less than a second.
+```bash
+# First, build the vector database
+python ingest_vectors.py
+
+# Then run the semantic chatbot
+python vector_main.py
+```
+
+### 3d. Simulate Vercel locally
+
+```bash
+npm install -g vercel
+vercel dev
+# Open http://localhost:3000
+```
+
+---
+
+## 🧠 How It Works
+
+```
+User Input
+    │
+    ▼
+TF-IDF Vectorization   (sklearn TfidfVectorizer)
+    │
+    ▼
+Multinomial Naive Bayes  (sklearn MultinomialNB)
+    │
+    ▼
+Confidence Check  (threshold = 0.30)
+    │
+    ├── ≥ 0.30 → Return mapped response for predicted label
+    └── < 0.30 → Return default fallback response
+```
+
+---
 
 ## 🗂️ Dataset Categories
 
-| Category | Description | Examples |
+| Category | Description | Example Inputs |
 |---|---|---|
-| `greeting` | Opening messages | hello, hi, hey, good morning |
+| `greeting` | Opening messages | hello, hi, good morning |
 | `goodbye` | Closing messages | bye, farewell, see you later |
 | `programming` | Tech / ML questions | what is python, explain ML |
-| `help` | Requests for assistance | can you help me, what can you do |
+| `help` | Assistance requests | can you help me, what can you do |
 | `identity` | Questions about the bot | who are you, are you an AI |
 | `humor` | Joke requests | tell me a joke, make me laugh |
 | `status` | Bot wellbeing checks | how are you, how's it going |
+
+---
+
+## 🔬 Tech Stack
+
+| Tool | Role |
+|---|---|
+| Python 3.9+ | Core language |
+| scikit-learn | TF-IDF vectorization + Naive Bayes model |
+| NumPy | Probability array operations |
+| pandas | Dataset loading (`train.py`) |
+| joblib | Model serialization/deserialization |
+| Streamlit | Local web UI (`app.py`) |
+| ChromaDB | Local vector database (semantic mode) |
+| sentence-transformers | `all-MiniLM-L6-v2` embeddings (semantic mode) |
+| Vercel | Serverless hosting (Python + static) |

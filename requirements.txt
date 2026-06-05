@@ -1,5 +1,6 @@
-scikit-learn
-pandas
-numpy
-joblib
-streamlit
+# Vercel serverless runtime dependencies
+# Only packages needed by api/predict.py are listed here.
+# Vercel installs these during deployment.
+scikit-learn==1.4.2
+numpy==1.26.4
+joblib==1.4.2
