@@ -1,0 +1,8 @@
+# Ignore local python entrypoints so Vercel doesn't treat the root as a monolith
+app.py
+main.py
+train.py
+vector_main.py
+ingest_vectors.py
+requirements-dev.txt
+_sanity_check.py
